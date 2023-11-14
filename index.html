@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head><script src="jsd-bridge.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garry’s Mod</title>
+  <link id="icon" rel="icon" href="__gmod/asset/garrysmod/resource/game.ico">
+  <style>
+    @font-face { font-family: "GMod Roboto"; src: url("__gmod/asset/garrysmod/resource/fonts/Roboto-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "GMod Roboto"; src: url("__gmod/asset/garrysmod/resource/fonts/Roboto-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+    html, body { height: 100%; margin: 0; background: #000; overflow: hidden; }
+    body { display: grid; place-items: center; font: 13px/1.4 Tahoma, Verdana, sans-serif; color: #c9c9c9; }
+    #screen { display: block; outline: 0; background: #000; }
+
+    /* What covers the game canvas, by stage (boot.mjs sets the class):
+         download  the port fetching its files, then the choice of how to play
+         engine    the engine starting: the blue of the game's first frame, and
+                   nothing else, until that frame arrives with the real plaque
+         level     a map loading: the game's own loading.html in its dark
+                   variant with the native progress dialog in the corner
+       The Facepunch splash between "engine" and the menu is drawn by the
+       game itself on the canvas, so nothing covers it.
+       #loading-frame sits exactly over the game canvas. */
+    #loading { position: fixed; inset: 0; z-index: 3; background: #000; color: #fff; }
+    #loading[hidden] { display: none; }
+    #loading-frame { position: absolute; left: var(--x, 0); top: var(--y, 0);
+      width: var(--w, 100%); height: var(--h, 100%); transform: scale(var(--s, 1));
+      transform-origin: 0 0; overflow: hidden; }
+    #loading:not(.download) #download, #loading:not(.level) #level { display: none; }
+
+    #download { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center;
+      gap: 28px; padding: 16px; font: 13px/1.4 Tahoma, Verdana, sans-serif; color: #c9c9c9; text-align: center; }
+    #download [hidden] { display: none; }
+    #download-progress { display: grid; gap: 10px; justify-items: center; }
+    #download-bar { width: 220px; height: 2px; background: #2c2c2c; }
+    #download-bar span { display: block; height: 100%; width: 0; background: #c9c9c9; }
+    #loading.failed #download-bar { display: none; }
+    #loading.failed #download-text { max-width: 560px; color: #e0624f; }
+    #start { display: grid; gap: 7px; width: 360px; max-width: 100%; max-height: 90vh; overflow-y: auto; text-align: left; }
+    #start label { display: grid; gap: 4px; color: #c9c9c9; }
+    #start input, #start select, #start textarea { box-sizing: border-box; width: 100%; padding: 8px; border: 1px solid #555; background: #161616; color: #fff; font: inherit; }
+    #start .fields { display: flex; gap: 8px; }
+    #start .fields > label { flex: 1; min-width: 0; }
+    #start #session-message { min-height: 18px; margin: 2px 0; color: #c5d7ec; }
+    #session-status { position: fixed; top: 32px; right: 24px; z-index: 5;
+      color: #fff; font: 400 13px/1.5 "GMod Roboto", Tahoma, sans-serif; }
+    #session-status[hidden] { display: none; }
+    #session-status .session-room { user-select: text; }
+    #session-status .session-info { margin: 2px 0 6px; }
+    #session-status button { padding: 3px 8px; border: 1px solid #888; border-radius: 0;
+      background: #ddd; color: #111; cursor: pointer; font: inherit; }
+    #session-status button:hover, #session-status button:focus-visible { background: #fff; }
+    #start button { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #3a3a3a;
+      border-radius: 0; background: #1b1b1b; color: #fff; text-align: left;
+      font: 13px/1.3 Tahoma, Verdana, sans-serif; cursor: pointer; }
+    #start button:hover, #start button:focus-visible { background: #2a2a2a; border-color: #7a7a7a; outline: 0; }
+    #start button svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor;
+      stroke-width: 1.5; stroke-linecap: square; }
+    #start button.quiet { justify-self: start; padding: 4px 0; border: 0; background: none; color: #9a9a9a;
+      text-decoration: underline; }
+    #start button.quiet:hover, #start button.quiet:focus-visible { background: none; color: #fff; }
+    #start-note { margin: 0 0 4px; font-size: 12px; color: #e0a04f; }
+
+    /* The game-sized frame holds the later stages; during the download it would cover the buttons. */
+    #loading.download #loading-frame { display: none; }
+
+    /* The clear colour of the game's first frame, rgb(71, 133, 198). */
+    #loading.engine #loading-frame { background: #4785c6; }
+
+    #level { position: absolute; inset: 0;
+      background: #1e1e1e url("__gmod/asset/garrysmod/html/img/bg_dark.png") center / 100% 100%; }
+    #loading-logo { position: absolute; left: 50%; top: 45%; width: 300px;
+      margin: -120px 0 0 -150px; text-align: center; }
+    #loading-logo img { display: block; margin: 0 auto 20px; }
+    .walk { display: inline-block; width: 24px; height: 24px; border: 2px solid #999; border-radius: 3px;
+      background: #fe7; color: #999; text-align: center;
+      font: bold 16px/24px Arial, sans-serif; animation: walk 10s linear infinite; }
+    @keyframes walk { to { transform: rotate(360deg); } }
+    #server-info { position: absolute; left: 0; top: 0; display: inline-block; box-sizing: border-box;
+      max-width: 100%; padding: 20px 180px 20px 20px; white-space: nowrap;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background-image: linear-gradient(to right, rgba(0, 0, 0, .4) 0%, rgba(0, 0, 0, .03) 75%, rgba(0, 0, 0, 0) 100%); }
+    #server-info[hidden] { display: none; }
+    #server-info img { float: left; width: 128px; height: 128px; margin-right: 16px; background: #666; }
+    #server-info .text { display: inline-block; max-width: 100%; vertical-align: top;
+      font-size: 32px; line-height: 42px; }
+    #server-info .text > div { overflow: hidden; text-overflow: ellipsis; }
+    #loading-status { position: absolute; right: 10px; bottom: 10px; width: 398px; max-width: calc(100% - 20px);
+      box-sizing: border-box; padding: 10px 9px 9px; text-align: left;
+      background: #6b6e71; border: 1px solid #85888b; font: 13px/16px Tahoma, Verdana, sans-serif; }
+    #stage { height: 16px; margin-bottom: 11px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    #loading-row { display: flex; gap: 10px; }
+    #cancel[hidden] { display: none; }
+    #progress { flex: 1; height: 24px; box-sizing: border-box; padding: 5px 4px 4px; background: #46494c; }
+    #progress span { display: block; height: 100%; width: 0;
+      background: repeating-linear-gradient(90deg, #fff 0 8px, transparent 8px 12px); }
+    #cancel { flex: none; width: 66px; height: 24px; box-sizing: border-box; padding: 0 0 1px 5px;
+      border: 1px solid #3c3c3c; border-radius: 0; background: #fafafa; color: #4b4b4b;
+      text-align: left; font: 13px/1 Tahoma, Verdana, sans-serif; cursor: default; }
+    #cancel:hover { background: #fff; color: #000; }
+
+    #open-page { position: fixed; z-index: 5; left: 50%; top: 16px; transform: translateX(-50%);
+      max-width: calc(100% - 32px); box-sizing: border-box; padding: 9px 12px; display: flex; gap: 12px;
+      align-items: center; background: #6b6e71; border: 1px solid #85888b; color: #fff;
+      font: 13px/16px Tahoma, Verdana, sans-serif; }
+    #open-page[hidden] { display: none; }
+    #open-page a { color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #open-page button { flex: none; border: 1px solid #3c3c3c; background: #fafafa; color: #4b4b4b;
+      font: inherit; padding: 2px 8px; }
+
+    #log { z-index: 4; position: fixed; inset: 0 0 auto 0; height: 45%; margin: 0; padding: 8px 10px; overflow: auto;
+           background: rgba(0, 0, 0, .82); color: #b9c2b4; font: 12px/1.35 Consolas, monospace;
+           white-space: pre-wrap; overflow-wrap: anywhere; border-bottom: 1px solid #333; }
+    #log[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <canvas id="screen" tabindex="0" width="1280" height="720"></canvas>
+  <div id="loading" class="download">
+    <div id="download">
+      <img src="__gmod/asset/garrysmod/html/img/gmod_logo_brave.png" width="134" height="99" alt="Garry's Mod">
+      <div id="download-progress">
+        <div id="download-bar" role="progressbar" aria-label="Download progress" aria-valuenow="0"><span></span></div>
+        <div id="download-text" role="status">Loading</div>
+      </div>
+      <div id="start" hidden>
+        <label>Username<input id="username" maxlength="31" autocomplete="nickname" placeholder="Player"></label>
+        <button id="play-offline" type="button">Start Garry's Mod</button>
+      </div>
+    </div>
+    <div id="loading-frame">
+      <div id="level">
+      <div id="loading-logo">
+        <img src="__gmod/asset/garrysmod/html/img/gmod_logo_brave.png" width="201" height="149" alt="Garry's Mod">
+        <div><div class="walk" aria-hidden="true">:v</div></div>
+      </div>
+      <div id="server-info" hidden>
+        <img id="server-image" alt="">
+        <div class="text">
+          <div id="server-name"></div>
+          <div id="server-map"></div>
+          <div id="server-gamemode"></div>
+        </div>
+      </div>
+      <div id="loading-status">
+        <div id="stage" role="status">Loading...</div>
+        <div id="loading-row">
+          <div id="progress" role="progressbar" aria-label="Loading progress" aria-valuenow="0"><span></span></div>
+          <button id="cancel" type="button" hidden>Cancel</button>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+  <div id="open-page" hidden>
+    <span>Your browser blocked the page the game opened:</span>
+    <a target="_blank" rel="noopener"></a>
+    <button type="button">Close</button>
+  </div>
+  <aside id="session-status" aria-label="Multiplayer session" hidden>
+    <div class="session-room"></div>
+    <div class="session-info"></div><button type="button">Copy invite link</button>
+  </aside>
+  <pre id="log" hidden></pre>
+  <script src="./coop.js"></script>
+  <script type="module" src="./boot.mjs"></script>
+</body>
+</html>

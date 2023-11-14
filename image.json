@@ -1,0 +1,329 @@
+{
+  "modules": [
+    {
+      "base": 4194304,
+      "entry": 4694350,
+      "sha256": "1f894e1c11f487de88fb5d5ea603a35d66ffa4da76add12efe7fff6ee7e00107",
+      "tls": 5000768,
+      "image": "modules/gmod.exe.bin",
+      "name": "gmod.exe",
+      "guest_path": "C:\\GarrysMod\\gmod.exe",
+      "main_export": 0
+    },
+    {
+      "base": 6291456,
+      "entry": 6344765,
+      "sha256": "5f31437dd7f55fd6d38d01d382322c8fb2c1c6b8df3191e72bcbeb659bc148ec",
+      "tls": 6497344,
+      "image": "modules/launcher.dll.bin",
+      "name": "launcher.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\launcher.dll",
+      "main_export": 6306464
+    },
+    {
+      "base": 6619136,
+      "entry": 6700171,
+      "sha256": "36eaeae84bb6fb79ded2c973dd3226c5611709ec8a604ffb487ab2b27b57fad5",
+      "tls": 6862144,
+      "image": "modules/tier0.dll.bin",
+      "name": "tier0.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\tier0.dll",
+      "main_export": 0
+    },
+    {
+      "base": 6946816,
+      "entry": 7004956,
+      "sha256": "d6c6b33a6851acb399eeba82fac48894f82936736f538a1bf97313f6bdfaee79",
+      "tls": 7172800,
+      "image": "modules/vstdlib.dll.bin",
+      "name": "vstdlib.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\vstdlib.dll",
+      "main_export": 6992464
+    },
+    {
+      "base": 7667712,
+      "entry": 7715193,
+      "sha256": "fdafb7c65ec7d4182b42bf92cc8671c68e4dc547cc6e613899d2618a47eb65da",
+      "tls": 7859712,
+      "image": "modules/steam_api.dll.bin",
+      "name": "steam_api.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\steam_api.dll",
+      "main_export": 0
+    },
+    {
+      "base": 201326592,
+      "entry": 201694594,
+      "sha256": "4f7eedb8fe096b6daddb06162fb243032edec72fe9aae4492c2685787aaed925",
+      "tls": 201999872,
+      "image": "modules/filesystem_stdio.dll.bin",
+      "name": "filesystem_stdio.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\filesystem_stdio.dll",
+      "main_export": 201653728
+    },
+    {
+      "base": 202375168,
+      "entry": 205323249,
+      "sha256": "91416606d167440a48cca9e68ffc0898ce350a879dadd074835336c199404de4",
+      "tls": 206389312,
+      "image": "modules/engine.dll.bin",
+      "name": "engine.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\engine.dll",
+      "main_export": 204818960
+    },
+    {
+      "base": 214630400,
+      "entry": 214658810,
+      "sha256": "c3cee018d0d7553c96b385aa7df72dfe5550b367980309acee857eeec31531eb",
+      "tls": 214795456,
+      "image": "modules/inputsystem.dll.bin",
+      "name": "inputsystem.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\inputsystem.dll",
+      "main_export": 214651312
+    },
+    {
+      "base": 218103808,
+      "entry": 218715465,
+      "sha256": "aa332c3374016e6f6a4af262a54d05d41eda518157b43a1752b0eb6359ec3bf8",
+      "tls": 219235776,
+      "image": "modules/materialsystem.dll.bin",
+      "name": "materialsystem.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\materialsystem.dll",
+      "main_export": 218654944
+    },
+    {
+      "base": 253100032,
+      "entry": 253206140,
+      "sha256": "cd8897b4a03283c224bcbaa542a3b3b4dafd76bd988ba85e2b671ca4c9d62100",
+      "tls": 253402112,
+      "image": "modules/datacache.dll.bin",
+      "name": "datacache.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\datacache.dll",
+      "main_export": 253188176
+    },
+    {
+      "base": 253755392,
+      "entry": 254149823,
+      "sha256": "04acc28496e201a60009e8c90c115e65d508b2b64b5dd0f2d73ebef8f98ed557",
+      "tls": 254329728,
+      "image": "modules/studiorender.dll.bin",
+      "name": "studiorender.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\studiorender.dll",
+      "main_export": 254143600
+    },
+    {
+      "base": 262144000,
+      "entry": 262770459,
+      "sha256": "f62617319b0003a2788ad13117bfa1f19c635b66ff7263e3e775810897b8b567",
+      "tls": 0,
+      "image": "modules/vphysics.dll.bin",
+      "name": "vphysics.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\vphysics.dll",
+      "main_export": 262757168
+    },
+    {
+      "base": 263192576,
+      "entry": 263332924,
+      "sha256": "1564e937d57fa76d04ca3abeb1193dcdb8ff0aefacc6c5b34552b8d1990c3c42",
+      "tls": 263583488,
+      "image": "modules/vgui2.dll.bin",
+      "name": "vgui2.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\vgui2.dll",
+      "main_export": 263304544
+    },
+    {
+      "base": 264241152,
+      "entry": 264948201,
+      "sha256": "d12223bfc883d77f2da3ffc4ce76e7a0fd02aa2c08459b58b157ef308c1d15e5",
+      "tls": 265555008,
+      "image": "modules/vguimatsurface.dll.bin",
+      "name": "vguimatsurface.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\vguimatsurface.dll",
+      "main_export": 264604928
+    },
+    {
+      "base": 266338304,
+      "entry": 266769548,
+      "sha256": "959c95e5776ace36df98bec99cb5390e111681db366d35def118a9b73da2d9dc",
+      "tls": 267297280,
+      "image": "modules/shaderapidx9.dll.bin",
+      "name": "shaderapidx9.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\shaderapidx9.dll",
+      "main_export": 266737728
+    },
+    {
+      "base": 274726912,
+      "entry": 275672716,
+      "sha256": "2b776725f123a31d4d943ae997376e659e29914973b2ccfdc4823fc288fcef59",
+      "tls": 276390592,
+      "image": "modules/gameui.dll.bin",
+      "name": "gameui.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\gameui.dll",
+      "main_export": 275247712
+    },
+    {
+      "base": 276824064,
+      "entry": 278404987,
+      "sha256": "bb2e693525099c9614142affedc20c79260547dca861cf49845af520499f9dee",
+      "tls": 279162432,
+      "image": "modules/menusystem.dll.bin",
+      "name": "menusystem.dll",
+      "guest_path": "C:\\GarrysMod\\garrysmod\\bin\\menusystem.dll",
+      "main_export": 277938576
+    },
+    {
+      "base": 279969792,
+      "entry": 280285099,
+      "sha256": "96d77ca125d11fe75140341cbb9ef2eb4d157679391b266d171e67487f7b5db7",
+      "tls": 280483648,
+      "image": "modules/lua_shared.dll.bin",
+      "name": "lua_shared.dll",
+      "guest_path": "C:\\GarrysMod\\garrysmod\\bin\\lua_shared.dll",
+      "main_export": 280261024
+    },
+    {
+      "base": 281018368,
+      "entry": 281390043,
+      "sha256": "07312b64ca5020825e9a150f4e6eef87606a1400aa3533823c574a274f7ccbd0",
+      "tls": 281617408,
+      "image": "modules/stdshader_dx9.dll.bin",
+      "name": "stdshader_dx9.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\stdshader_dx9.dll",
+      "main_export": 281387200
+    },
+    {
+      "base": 281804800,
+      "entry": 281812582,
+      "sha256": "2c19c9a8dc6de6a052c9046b01ddd15067c8773018efe38fdeec404a271c367e",
+      "tls": 0,
+      "image": "modules/unicode.dll.bin",
+      "name": "unicode.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\unicode.dll",
+      "main_export": 281809936
+    },
+    {
+      "base": 281935872,
+      "entry": 281979876,
+      "sha256": "cdb7e08bb90bcd1af1b9d72b61bb1739d4540e3229e9e3a8bd1d9ca688fa92df",
+      "tls": 282149312,
+      "image": "modules/soundemittersystem.dll.bin",
+      "name": "soundemittersystem.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\soundemittersystem.dll",
+      "main_export": 281961776
+    },
+    {
+      "base": 282198016,
+      "entry": 282211354,
+      "sha256": "33dabf2030f7324d0e69ce2246f2d206073e64146c10499aa96d10f2d9776fa2",
+      "tls": 282353344,
+      "image": "modules/scenefilecache.dll.bin",
+      "name": "scenefilecache.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\scenefilecache.dll",
+      "main_export": 282204288
+    },
+    {
+      "base": 282394624,
+      "entry": 282425647,
+      "sha256": "9c4f98f13aad45e7ee521592337810cfc9f996665ae45c1dd795259c3083cbf8",
+      "tls": 282580672,
+      "image": "modules/game_shader_generic_garrysmod.dll.bin",
+      "name": "game_shader_generic_garrysmod.dll",
+      "guest_path": "C:\\GarrysMod\\garrysmod\\bin\\game_shader_generic_garrysmod.dll",
+      "main_export": 282423392
+    },
+    {
+      "base": 282722304,
+      "entry": 282744278,
+      "sha256": "be10ac57a5953b95ea45e82cd34960577719d8f607e679ad6c42ca222e1730c4",
+      "tls": 0,
+      "image": "modules/video_services.dll.bin",
+      "name": "video_services.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\video_services.dll",
+      "main_export": 282738528
+    },
+    {
+      "base": 282853376,
+      "entry": 282858595,
+      "sha256": "d2f3c775fa5c4262c2886c4271f24e3baf1d74ad1ed14907993e309c0cd4126e",
+      "tls": 0,
+      "image": "modules/html_stub.dll.bin",
+      "name": "html_stub.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\html_stub.dll",
+      "main_export": 0
+    },
+    {
+      "base": 282984448,
+      "entry": 283000715,
+      "sha256": "dc7289ea3db5cf325b5c5b500d25884fba11c465707cc70457300dc1801bde70",
+      "tls": 0,
+      "image": "modules/gmod_audio.dll.bin",
+      "name": "gmod_audio.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\gmod_audio.dll",
+      "main_export": 282998368
+    },
+    {
+      "base": 285212672,
+      "entry": 290461752,
+      "sha256": "a1b56fdcb6e70c00241698c45eb145eed77477d8f760320b0a53bfec330e53e6",
+      "tls": 292094976,
+      "image": "modules/client.dll.bin",
+      "name": "client.dll",
+      "guest_path": "C:\\GarrysMod\\garrysmod\\bin\\client.dll",
+      "main_export": 289912736
+    },
+    {
+      "base": 294649856,
+      "entry": 302019115,
+      "sha256": "06688dd4c3499170951926a69be91b6fc77b1dd428e4477566cb2ec6a13be943",
+      "tls": 304419584,
+      "image": "modules/server.dll.bin",
+      "name": "server.dll",
+      "guest_path": "C:\\GarrysMod\\garrysmod\\bin\\server.dll",
+      "main_export": 301989088
+    },
+    {
+      "base": 283181056,
+      "entry": 283650307,
+      "sha256": "67e75c3dcfb7b32b9da0f4cfa2a0863beb2fe7da3010758c29762e0dbd450537",
+      "tls": 283891456,
+      "image": "modules/resources.dll.bin",
+      "name": "resources.dll",
+      "guest_path": "C:\\GarrysMod\\garrysmod\\bin\\resources.dll",
+      "main_export": 283644816
+    },
+    {
+      "base": 283967488,
+      "entry": 283993890,
+      "sha256": "51025eb97160c115f4a5326dc5064ad407d1c8b885285305ea494d4dc2ec31a7",
+      "tls": 0,
+      "image": "modules/analytics.dll.bin",
+      "name": "analytics.dll",
+      "guest_path": "C:\\GarrysMod\\garrysmod\\bin\\analytics.dll",
+      "main_export": 283988656
+    },
+    {
+      "base": 284229632,
+      "entry": 284266635,
+      "sha256": "d62bb4e88593250c5075c93b3082ac366875f357574209147edd53b1b8ac17a4",
+      "tls": 0,
+      "image": "modules/holly.dll.bin",
+      "name": "holly.dll",
+      "guest_path": "C:\\GarrysMod\\garrysmod\\bin\\holly.dll",
+      "main_export": 0
+    },
+    {
+      "base": 308281344,
+      "entry": 308800844,
+      "sha256": "b7ed34c3de21868a1252e33a24b4e30c5c98478e82b98befd794eef905f3f015",
+      "tls": 309181504,
+      "image": "modules/serverbrowser.dll.bin",
+      "name": "serverbrowser.dll",
+      "guest_path": "C:\\GarrysMod\\bin\\serverbrowser.dll",
+      "main_export": 308414608
+    }
+  ],
+  "logos": true,
+  "runtime": {
+    "threadedGpu": true
+  },
+  "imports": 4495
+}
