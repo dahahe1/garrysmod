@@ -1,0 +1,21 @@
+{
+  "repo": "dahahe1/garrysmod",
+  "tagPrefix": "s",
+  "sources": [
+    {
+      "local": "E:/Downloads/BCMOD/bcmod/out/garrysmod/web-96",
+      "exclude": ["^serve\\.py$", "^README\\.txt$", "^\\.gmod-static-build$", "^build-info\\.json$",
+                  "^gmod-launcher\\.(mjs|wasm)$", "^index\\.html$", "^boot\\.mjs$", "^audio-worklet\\.js$"]
+    },
+    { "local": "E:/Downloads/BCMOD/bcmod/out/garrysmod/coop-test" }
+  ],
+  "pages": ["index.html"],
+  "home": [
+    "^[^/]+\\.(mjs|js|json|bin)$",
+    "^logos/",
+    "^vendor/",
+    "^__gmod/(fs|font|workshop)/",
+    "^__gmod/asset/garrysmod/(html|gamemodes|materials)/"
+  ],
+  "blocks": { "match": "^data/", "size": 1048576 }
+}
